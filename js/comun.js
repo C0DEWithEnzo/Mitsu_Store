@@ -5,22 +5,153 @@ function linkWhatsApp(mensaje) {
   return `https://wa.me/${WHATSAPP_NUMERO}` + (mensaje ? `?text=${encodeURIComponent(mensaje)}` : "");
 }
 
+function valorStockLocal(p) {
+  return p.estadoStock !== undefined ? p.estadoStock : p.stock;
+}
+
+function datosConsulta(p, disponible) {
+  const mensaje = disponible
+    ? `Hola! Vengo desde la web. Me interesa "${p.nombre}" (${formatearPrecio(p.precio)}). ¿Tenés stock?`
+    : `Hola! Vengo desde la web. ¿Me avisás cuando vuelva a entrar "${p.nombre}"?`;
+  return {
+    href: linkWhatsApp(mensaje),
+    texto: disponible ? "Consultar por WhatsApp" : "Avisame cuando vuelva"
+  };
+}
+
 function botonConsulta(p) {
-  const hay = obtenerEstadoStock(p.stock).disponible;
-  const mensaje = hay
-    ? `Hola! Me interesa "${p.nombre}" (${p.precio}). ¿Tenés stock?`
-    : `Hola! ¿Me avisás cuando vuelva a entrar "${p.nombre}"?`;
-  return `<a class="boton" href="${linkWhatsApp(mensaje)}" target="_blank" rel="noopener">
-    ${hay ? "Consultar por WhatsApp" : "Avisame cuando vuelva"}</a>`;
+  const { href, texto } = datosConsulta(p, obtenerEstadoStock(valorStockLocal(p)).disponible);
+  return `<a class="boton" data-consulta-id="${p.id}" href="${href}" target="_blank" rel="noopener">${texto}</a>`;
 }
 
 function etiquetaStock(p) {
-  const estado = obtenerEstadoStock(p.stock);
-  return `<span class="stock ${estado.clase}">${estado.texto}</span>`;
+  const estado = obtenerEstadoStock(valorStockLocal(p));
+  return `<span class="stock ${estado.clase}" data-stock-id="${p.id}">${estado.texto}</span>`;
 }
 
+// Acepta los estados ("ok", "mid", "low", "out") o una cantidad numérica del Sheet.
+function valorStockDe(p, mapaRemoto) {
+  if (!mapaRemoto || !Object.prototype.hasOwnProperty.call(mapaRemoto, p.id)) {
+    return valorStockLocal(p);
+  }
+  const remoto = mapaRemoto[p.id];
+  if (typeof remoto === "string") {
+    const clave = remoto.trim().toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(ESTADOS_STOCK, clave)) return clave;
+    if (clave !== "" && Number.isFinite(Number(clave))) return Number(clave);
+  }
+  if (typeof remoto === "number" && Number.isFinite(remoto)) return remoto;
+  return valorStockLocal(p);
+}
+
+function aplicarStockEnPagina(mapaRemoto) {
+  const porId = new Map(VISIBLES.map((p) => [p.id, p]));
+
+  document.querySelectorAll("[data-stock-id]").forEach((el) => {
+    const p = porId.get(el.dataset.stockId);
+    if (!p) return;
+    const estado = obtenerEstadoStock(valorStockDe(p, mapaRemoto));
+    el.className = `stock ${estado.clase}`;
+    el.textContent = estado.texto;
+  });
+
+  document.querySelectorAll("[data-consulta-id]").forEach((el) => {
+    const p = porId.get(el.dataset.consultaId);
+    if (!p) return;
+    const estado = obtenerEstadoStock(valorStockDe(p, mapaRemoto));
+    const { href, texto } = datosConsulta(p, estado.disponible);
+    el.setAttribute("href", href);
+    el.textContent = texto;
+
+    const ld = document.querySelector('script[type="application/ld+json"]');
+    if (ld) {
+      try {
+        const json = JSON.parse(ld.textContent);
+        if (json && json.offers) {
+          json.offers.availability = `https://schema.org/${estado.disponible ? "InStock" : "OutOfStock"}`;
+          ld.textContent = JSON.stringify(json);
+        }
+      } catch {}
+    }
+  });
+}
+
+// El stock local se muestra al instante; el remoto se aplica en segundo plano.
+// Se cachea unos minutos para no repetir el pedido al navegar entre páginas.
+const STOCK_CACHE_KEY = "mitsu-stock-v1";
+const STOCK_CACHE_MS = 2 * 60 * 1000;
+
+function leerStockCache() {
+  try {
+    const guardado = JSON.parse(sessionStorage.getItem(STOCK_CACHE_KEY) || "null");
+    if (guardado && guardado.datos && Date.now() - guardado.ts < STOCK_CACHE_MS) {
+      return guardado.datos;
+    }
+  } catch {}
+  return null;
+}
+
+function guardarStockCache(datos) {
+  try {
+    sessionStorage.setItem(STOCK_CACHE_KEY, JSON.stringify({ ts: Date.now(), datos }));
+  } catch {}
+}
+
+if (STOCK_API_URL) {
+  const cacheado = leerStockCache();
+  if (cacheado) {
+    const aplicar = () => aplicarStockEnPagina(cacheado);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", aplicar, { once: true });
+    } else {
+      aplicar();
+    }
+  } else {
+    const controlador = new AbortController();
+    const corte = setTimeout(() => controlador.abort(), 6000);
+    const sep = STOCK_API_URL.includes("?") ? "&" : "?";
+
+    const pedido = fetch(`${STOCK_API_URL}${sep}t=${Date.now()}`, { signal: controlador.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .finally(() => clearTimeout(corte));
+
+    const domListo =
+      document.readyState === "loading"
+        ? new Promise((res) => document.addEventListener("DOMContentLoaded", res, { once: true }))
+        : Promise.resolve();
+
+    Promise.all([pedido, domListo]).then(([datos]) => {
+      const valido = datos && typeof datos === "object" ? datos : null;
+      if (valido) guardarStockCache(valido);
+      aplicarStockEnPagina(valido);
+    });
+  }
+}
+
+// Botón "Compartir" del producto: usa el menú nativo del celular o copia el link.
+// Se delega porque la ficha del producto se dibuja después de cargar este archivo.
+document.addEventListener("click", async (e) => {
+  const boton = e.target.closest("[data-compartir]");
+  if (!boton) return;
+  const textoOriginal = boton.textContent;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: document.title, text: document.title, url: location.href });
+      return;
+    }
+    await navigator.clipboard.writeText(location.href);
+    boton.textContent = "Link copiado";
+    setTimeout(() => (boton.textContent = textoOriginal), 1800);
+  } catch (error) {
+    if (error && error.name === "AbortError") return;
+    boton.textContent = "Copiá el link de la barra";
+    setTimeout(() => (boton.textContent = textoOriginal), 2200);
+  }
+});
+
 document.getElementById("anio").textContent = new Date().getFullYear();
-document.querySelectorAll("[data-whatsapp]").forEach((a) => (a.href = linkWhatsApp()));
+document.querySelectorAll("[data-whatsapp]").forEach((a) => (a.href = linkWhatsApp(a.dataset.whatsapp || "")));
 document.querySelectorAll("[data-instagram]").forEach((a) => (a.href = INSTAGRAM_URL));
 document.querySelectorAll("[data-nombre]").forEach((el) => (el.textContent = NOMBRE_TIENDA));
 

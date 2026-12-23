@@ -20,6 +20,8 @@ h1, h2, .marca, .precio, .datos > strong, .dos h3 { font-family: var(--mincho); 
 .boton:hover { background: var(--rojo-oscuro); transform: translateY(-2px); }
 .boton.claro { background: var(--tinta); }
 .boton.claro:hover { background: var(--rojo); }
+.boton.secundario { background: var(--blanco); color: var(--tinta); border: 2px solid var(--tinta); font-family: inherit; cursor: pointer; }
+.boton.secundario:hover { background: var(--tinta); color: var(--blanco); }
 
 /* ===== 2. Menú al costado ===== */
 .menu { position: fixed; z-index: 20; left: 0; top: 50%; display: flex; align-items: center; transform: translate(-15rem, -50%); transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
@@ -53,6 +55,7 @@ h1, h2, .marca, .precio, .datos > strong, .dos h3 { font-family: var(--mincho); 
 .seccion h2 { text-align: center; font-size: clamp(2.6rem, 7vw, 5rem); margin-bottom: 4rem; }
 .seccion h2 span { display: block; font-size: 1.3rem; letter-spacing: 0.5em; padding-left: 0.5em; color: var(--rojo); }
 #catalogo { background: var(--papel); }
+#como-comprar { background: var(--blanco); }
 #envios { background: var(--rojo); color: var(--blanco); }
 #faqs { background: var(--salvia); }
 
@@ -81,6 +84,13 @@ h1, h2, .marca, .precio, .datos > strong, .dos h3 { font-family: var(--mincho); 
 .stock-mid { color: #7d5700; }
 .stock-low { color: #b03f0c; }
 .stock-out { color: #a62626; }
+.stock-cargando { color: #5b616e; }
+
+.pasos { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; width: 100%; max-width: 68rem; margin: 0 auto; }
+.paso { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; background: var(--blanco); border: 2px solid var(--tinta); border-radius: 6px; padding: 2.25rem 1.5rem; box-shadow: 8px 8px 0 var(--tinta); }
+.paso-numero { display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--rojo); color: var(--blanco); font: 800 1.5rem/1 var(--mincho); }
+.paso h3 { font-family: var(--mincho); font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+.paso p { color: var(--gris); font-size: 1rem; }
 
 /* ===== 6. Envíos, pagos y preguntas ===== */
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; width: 100%; max-width: 62rem; margin: 0 auto; }
@@ -125,6 +135,7 @@ dd { padding-bottom: 1.25rem; }
 .detalles li { display: flex; align-items: center; gap: 0.8rem; background: var(--blanco); border: 1px solid var(--linea); border-left: 5px solid var(--rojo); border-radius: 4px; padding: 0.7rem 1rem; transition: transform 0.2s; }
 .detalles li:hover { transform: translateX(6px); }
 .info .boton { width: 100%; text-align: center; }
+.acciones { display: grid; gap: 0.65rem; width: 100%; }
 
 /* ===== 8. Pie ===== */
 footer { flex-shrink: 0; background: var(--blanco); border-top: 1px solid var(--linea); text-align: center; padding: 1.75rem 1rem; font-size: 0.85rem; }
@@ -135,6 +146,13 @@ body:has(.bienvenida) footer { background: var(--salvia); border-top: 0; }
 .redes a:hover { transform: scale(1.18); }
 .redes svg { width: 2rem; height: 2rem; }
 .credito { font-size: 0.72rem; color: var(--gris); margin-top: 0.25rem; }
+.legal { margin-top: 0.35rem; }
+.legal a { color: var(--gris); font-weight: 700; }
+
+/* Botón flotante de WhatsApp */
+.whatsapp-flotante { position: fixed; z-index: 19; right: 1.25rem; bottom: 1.25rem; display: flex; align-items: center; justify-content: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 10px 24px rgb(0 0 0 / 0.25); transition: transform 0.2s, box-shadow 0.2s; }
+.whatsapp-flotante:hover { transform: scale(1.08); box-shadow: 0 14px 30px rgb(0 0 0 / 0.3); }
+.whatsapp-flotante svg { width: 2rem; height: 2rem; }
 
 /* ===== 9. Pantalla de carga ===== */
 .cortina { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; background: var(--olas) bottom / 80px 40px repeat-x, var(--papel); animation: abrir 0.55s 1s cubic-bezier(.75,0,.2,1) forwards; }
@@ -180,6 +198,9 @@ body:has(.bienvenida) footer { background: var(--salvia); border-top: 0; }
   .seccion h2 { font-size: clamp(2.2rem, 11vw, 3.5rem); margin-bottom: 2rem; }
   .tarjetas { gap: 1.5rem; }
   .foto { height: 16rem; }
+  .pasos { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 32rem; }
+  .paso { padding: 1.75rem 1.25rem; }
+  .whatsapp-flotante { right: 0.9rem; bottom: 0.9rem; width: 3.3rem; height: 3.3rem; }
   .dos { grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 32rem; }
   .dos > div { border: 1px solid #3f3b37; border-radius: 18px; padding: 1.25rem 1.25rem 0.25rem; }
   .dos h3 { font-size: 1.7rem; margin-bottom: 0.75rem; }
@@ -197,5 +218,5 @@ body:has(.bienvenida) footer { background: var(--salvia); border-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .menu, .tarjeta, .foto img, .foto::before, .detalles li, .cortina-logo, .cortina-ondas * { transition: none; animation: none; }
+  .menu, .tarjeta, .foto img, .foto::before, .detalles li, .cortina-logo, .cortina-ondas *, .whatsapp-flotante { transition: none; animation: none; }
 }
