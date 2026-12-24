@@ -12,8 +12,20 @@
   <meta property="og:image" content="./assets/img/airpods_pro.webp">
   <meta property="og:image:alt" content="AirPods Pro Gen 2 en MITSU">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="./assets/img/logo.png" type="image/png">
+  <link rel="icon" href="./assets/img/favicon.png" type="image/png">
+  <link rel="preload" href="./assets/fonts/shippori-mincho-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/img/portada.svg" as="image" type="image/svg+xml">
   <link rel="stylesheet" href="./css/styles.css">
+  <script>
+    // Al abrir con doble clic (file://), algunos navegadores bloquean fuentes locales.
+    // En el sitio publicado (http/https) se usan solo las fuentes locales optimizadas.
+    if (location.protocol === "file:") {
+      const fuente = document.createElement("link");
+      fuente.rel = "stylesheet";
+      fuente.href = "https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&display=swap";
+      document.head.append(fuente);
+    }
+  </script>
   <script>
     // Completa las URLs sociales con el dominio real. Para previews perfectas en
     // WhatsApp, reemplazá los content de og:image y agregá og:url absolutos acá arriba.
@@ -24,7 +36,7 @@
 </head>
 <body>
   <div class="cortina" id="cortina" aria-hidden="true">
-    <img class="cortina-logo" src="./assets/img/logo.png" alt="" width="240" height="136">
+    <img class="cortina-logo" src="./assets/img/logo.webp" alt="" width="240" height="136">
     <svg class="cortina-ondas" viewBox="0 0 240 24">
       <defs><path id="onda" d="M-48 12q12-12 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0"/></defs>
       <use href="#onda" class="riel"/>
@@ -32,13 +44,13 @@
     </svg>
   </div>
   <header class="barra-movil">
-    <a href="./index.html" class="marca"><img src="./assets/img/logo.png" alt="" width="53" height="30"><span data-nombre>MITSU</span></a>
+    <a href="./index.html" class="marca"><img src="./assets/img/logo.webp" alt="" width="53" height="30"><span data-nombre>MITSU</span></a>
     <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
   </header>
   <div class="velo"></div>
   <aside class="menu" id="menu">
     <div class="menu-panel">
-      <a href="./index.html" class="marca"><img src="./assets/img/logo.png" alt="" width="150" height="85"><span data-nombre>MITSU</span></a>
+      <a href="./index.html" class="marca"><img src="./assets/img/logo.webp" alt="" width="150" height="85"><span data-nombre>MITSU</span></a>
       <nav aria-label="Principal">
         <a href="#catalogo">Catálogo</a>
         <a href="#como-comprar">Cómo comprar</a>
@@ -54,7 +66,7 @@
   <main>
     <section class="bienvenida">
       <div class="titular">
-        <img src="./assets/img/logo.png" alt="" width="800" height="453">
+        <img src="./assets/img/logo.webp" alt="" width="480" height="272">
         <h1><span class="saludo">Bienvenido a</span> <span class="nombre" data-nombre>MITSU</span></h1>
         <p id="refran">Mejora continua en cada detalle.</p>
         <a class="boton claro" href="#catalogo">Ver catálogo</a>

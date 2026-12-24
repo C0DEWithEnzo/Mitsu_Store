@@ -16,6 +16,8 @@
 
 ## Product/media quirks
 - Product detail supports either image-only or 3D (`modelo3d` + `model-viewer.min.js`). `producto.html` sets `model-viewer.minimumRenderScale = 0.7`.
+- Real photos are listed per product in `galeria` (`string[]`, paths under `assets/img/`); they render as 4:5 thumbnails under the viewer and open in a `<dialog>` lightbox. `imagen` stays as card/share/poster image; `galeria` is also included in product JSON-LD.
+- Home hero background is vector `assets/img/portada.svg` (transparent sky; `.bienvenida` background-color shows through). Keep it SVG so it stays sharp on high-DPI screens and lightweight.
 - Local-file fallback: when opened as `file://`, `producto.html` loads `<modelo3d>.js` and expects `window.MODELOS[p.modelo3d]` (example: `assets/modelos/airpods_pro.glb.js`). Over HTTP it assigns the `.glb` path directly.
 - Asset paths are relative (`assets/img/...`, `assets/modelos/...`, `assets/fonts/...`); keep them consistent with CSS/JS references.
 

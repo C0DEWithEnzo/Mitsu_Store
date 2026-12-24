@@ -1,0 +1,294 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 1170" preserveAspectRatio="xMidYMax meet">
+<defs>
+<g id="ola1">
+<path d="M -78.5 0 A 78.5 78.5 0 0 1 78.5 0 Z" fill="#5d8e96"/>
+<path d="M -77 0 A 77 77 0 0 1 77 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -57 0 A 57 57 0 0 1 57 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -37 0 A 37 37 0 0 1 37 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -17 0 A 17 17 0 0 1 17 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+</g>
+<g id="ola2">
+<path d="M -78.5 0 A 78.5 78.5 0 0 1 78.5 0 Z" fill="#4b7984"/>
+<path d="M -77 0 A 77 77 0 0 1 77 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -57 0 A 57 57 0 0 1 57 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -37 0 A 37 37 0 0 1 37 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -17 0 A 17 17 0 0 1 17 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+</g>
+<g id="ola3">
+<path d="M -78.5 0 A 78.5 78.5 0 0 1 78.5 0 Z" fill="#3b6677"/>
+<path d="M -77 0 A 77 77 0 0 1 77 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -57 0 A 57 57 0 0 1 57 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -37 0 A 37 37 0 0 1 37 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -17 0 A 17 17 0 0 1 17 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+</g>
+<g id="ola4">
+<path d="M -78.5 0 A 78.5 78.5 0 0 1 78.5 0 Z" fill="#2e5467"/>
+<path d="M -77 0 A 77 77 0 0 1 77 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -57 0 A 57 57 0 0 1 57 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -37 0 A 37 37 0 0 1 37 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -17 0 A 17 17 0 0 1 17 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+</g>
+<g id="ola5">
+<path d="M -78.5 0 A 78.5 78.5 0 0 1 78.5 0 Z" fill="#22435a"/>
+<path d="M -77 0 A 77 77 0 0 1 77 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -57 0 A 57 57 0 0 1 57 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -37 0 A 37 37 0 0 1 37 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+<path d="M -17 0 A 17 17 0 0 1 17 0" fill="none" stroke="#dff2ee" stroke-width="3.2"/>
+</g>
+</defs>
+<circle cx="2090" cy="169.5" r="131" fill="#eb9278"/>
+<polygon points="207,590 187,610 169,630 147,650 127,670 107,690 85,710 61,730 39,750 13,770 -13,790 -40,810 -67,830 -99,850 -227,930 726,930 598,850 566,830 539,810 512,790 486,770 460,750 438,730 414,710 392,690 372,670 352,650 330,630 312,610 292,590" fill="#bdd7d0"/>
+<polygon points="1088,510 1072,530 1055,550 1040,570 1023,590 1006,610 989,630 971,650 953,670 934,690 913,710 894,730 872,750 852,770 827,790 805,810 778,830 751,850 643,930 1617,930 1509,850 1482,830 1455,810 1433,790 1408,770 1388,750 1366,730 1347,710 1326,690 1307,670 1289,650 1271,630 1254,610 1237,590 1220,570 1205,550 1188,530 1172,510" fill="#bdd7d0"/>
+<polygon points="2458,592 2438,612 2420,632 2401,652 2380,672 2360,692 2339,712 2317,732 2294,752 2270,772 2245,792 2219,812 2190,832 2160,852 2043,930 2997,930 2880,852 2850,832 2821,812 2795,792 2770,772 2746,752 2723,732 2701,712 2680,692 2660,672 2639,652 2620,632 2602,612 2582,592" fill="#bdd7d0"/>
+<polygon points="3338,530 3320,550 3303,570 3286,590 3270,610 3252,630 3234,650 3214,670 3196,690 3174,710 3155,730 3132,750 3110,770 3086,790 3063,810 3035,830 3009,850 2905,930 3854,930 3750,850 3724,830 3696,810 3673,790 3649,770 3627,750 3604,730 3585,710 3563,690 3545,670 3525,650 3507,630 3489,610 3473,590 3456,570 3439,550 3421,530" fill="#bdd7d0"/>
+<polygon points="1723,200 1707,220 1691,240 1675,260 1660,280 1642,300 1626,320 1610,340 1592,360 1574,380 1557,400 1539,420 1522,440 1503,460 1484,480 1465,500 1446,520 1426,540 1406,560 1386,580 1364,600 1343,620 1321,640 1300,660 1277,680 1252,700 1228,720 1202,740 1176,760 1149,780 1121,800 1091,820 1060,840 1026,860 991,880 956,900 919,920 899,930 2700,930 2680,920 2643,900 2608,880 2573,860 2539,840 2508,820 2478,800 2450,780 2423,760 2397,740 2371,720 2347,700 2322,680 2299,660 2278,640 2256,620 2235,600 2213,580 2193,560 2173,540 2153,520 2134,500 2115,480 2096,460 2077,440 2060,420 2042,400 2025,380 2007,360 1989,340 1973,320 1957,300 1939,280 1924,260 1908,240 1892,220 1876,200" fill="#78a3a6"/>
+<polygon points="1617,367 1724,233 1745,220 1758,216 1775,220 1798,228 1820,220 1841,216 1855,220 1873,231 1981,366 1981,367 1919,340 1885,399 1830,325 1795,408 1750,330 1695,394 1680,345 1617,368" fill="#faf7ef"/>
+<rect x="350" y="630" width="620" height="30" rx="15" fill="#f4f3ea"/>
+<rect x="901" y="730" width="418" height="30" rx="15" fill="#f4f3ea"/>
+<rect x="1441" y="770" width="699" height="30" rx="15" fill="#f4f3ea"/>
+<rect x="2501" y="660" width="519" height="30" rx="15" fill="#f4f3ea"/>
+<rect x="2151" y="560" width="519" height="30" rx="15" fill="#f4f3ea"/>
+<rect x="1980" y="818" width="420" height="30" rx="15" fill="#f4f3ea"/>
+<g>
+<use href="#ola1" x="0" y="940"/>
+<use href="#ola1" x="156" y="940"/>
+<use href="#ola1" x="312" y="940"/>
+<use href="#ola1" x="468" y="940"/>
+<use href="#ola1" x="624" y="940"/>
+<use href="#ola1" x="780" y="940"/>
+<use href="#ola1" x="936" y="940"/>
+<use href="#ola1" x="1092" y="940"/>
+<use href="#ola1" x="1248" y="940"/>
+<use href="#ola1" x="1404" y="940"/>
+<use href="#ola1" x="1560" y="940"/>
+<use href="#ola1" x="1716" y="940"/>
+<use href="#ola1" x="1872" y="940"/>
+<use href="#ola1" x="2028" y="940"/>
+<use href="#ola1" x="2184" y="940"/>
+<use href="#ola1" x="2340" y="940"/>
+<use href="#ola1" x="2496" y="940"/>
+<use href="#ola1" x="2652" y="940"/>
+<use href="#ola1" x="2808" y="940"/>
+<use href="#ola1" x="2964" y="940"/>
+<use href="#ola1" x="3120" y="940"/>
+<use href="#ola1" x="3276" y="940"/>
+<use href="#ola1" x="3432" y="940"/>
+<use href="#ola1" x="3588" y="940"/>
+<use href="#ola1" x="78" y="972"/>
+<use href="#ola1" x="234" y="972"/>
+<use href="#ola1" x="390" y="972"/>
+<use href="#ola1" x="546" y="972"/>
+<use href="#ola1" x="702" y="972"/>
+<use href="#ola1" x="858" y="972"/>
+<use href="#ola1" x="1014" y="972"/>
+<use href="#ola1" x="1170" y="972"/>
+<use href="#ola1" x="1326" y="972"/>
+<use href="#ola1" x="1482" y="972"/>
+<use href="#ola1" x="1638" y="972"/>
+<use href="#ola1" x="1794" y="972"/>
+<use href="#ola1" x="1950" y="972"/>
+<use href="#ola1" x="2106" y="972"/>
+<use href="#ola1" x="2262" y="972"/>
+<use href="#ola1" x="2418" y="972"/>
+<use href="#ola1" x="2574" y="972"/>
+<use href="#ola1" x="2730" y="972"/>
+<use href="#ola1" x="2886" y="972"/>
+<use href="#ola1" x="3042" y="972"/>
+<use href="#ola1" x="3198" y="972"/>
+<use href="#ola1" x="3354" y="972"/>
+<use href="#ola1" x="3510" y="972"/>
+<use href="#ola1" x="3666" y="972"/>
+<use href="#ola2" x="0" y="1004"/>
+<use href="#ola2" x="156" y="1004"/>
+<use href="#ola2" x="312" y="1004"/>
+<use href="#ola2" x="468" y="1004"/>
+<use href="#ola2" x="624" y="1004"/>
+<use href="#ola2" x="780" y="1004"/>
+<use href="#ola2" x="936" y="1004"/>
+<use href="#ola2" x="1092" y="1004"/>
+<use href="#ola2" x="1248" y="1004"/>
+<use href="#ola2" x="1404" y="1004"/>
+<use href="#ola2" x="1560" y="1004"/>
+<use href="#ola2" x="1716" y="1004"/>
+<use href="#ola2" x="1872" y="1004"/>
+<use href="#ola2" x="2028" y="1004"/>
+<use href="#ola2" x="2184" y="1004"/>
+<use href="#ola2" x="2340" y="1004"/>
+<use href="#ola2" x="2496" y="1004"/>
+<use href="#ola2" x="2652" y="1004"/>
+<use href="#ola2" x="2808" y="1004"/>
+<use href="#ola2" x="2964" y="1004"/>
+<use href="#ola2" x="3120" y="1004"/>
+<use href="#ola2" x="3276" y="1004"/>
+<use href="#ola2" x="3432" y="1004"/>
+<use href="#ola2" x="3588" y="1004"/>
+<use href="#ola2" x="78" y="1036"/>
+<use href="#ola2" x="234" y="1036"/>
+<use href="#ola2" x="390" y="1036"/>
+<use href="#ola2" x="546" y="1036"/>
+<use href="#ola2" x="702" y="1036"/>
+<use href="#ola2" x="858" y="1036"/>
+<use href="#ola2" x="1014" y="1036"/>
+<use href="#ola2" x="1170" y="1036"/>
+<use href="#ola2" x="1326" y="1036"/>
+<use href="#ola2" x="1482" y="1036"/>
+<use href="#ola2" x="1638" y="1036"/>
+<use href="#ola2" x="1794" y="1036"/>
+<use href="#ola2" x="1950" y="1036"/>
+<use href="#ola2" x="2106" y="1036"/>
+<use href="#ola2" x="2262" y="1036"/>
+<use href="#ola2" x="2418" y="1036"/>
+<use href="#ola2" x="2574" y="1036"/>
+<use href="#ola2" x="2730" y="1036"/>
+<use href="#ola2" x="2886" y="1036"/>
+<use href="#ola2" x="3042" y="1036"/>
+<use href="#ola2" x="3198" y="1036"/>
+<use href="#ola2" x="3354" y="1036"/>
+<use href="#ola2" x="3510" y="1036"/>
+<use href="#ola2" x="3666" y="1036"/>
+<use href="#ola3" x="0" y="1068"/>
+<use href="#ola3" x="156" y="1068"/>
+<use href="#ola3" x="312" y="1068"/>
+<use href="#ola3" x="468" y="1068"/>
+<use href="#ola3" x="624" y="1068"/>
+<use href="#ola3" x="780" y="1068"/>
+<use href="#ola3" x="936" y="1068"/>
+<use href="#ola3" x="1092" y="1068"/>
+<use href="#ola3" x="1248" y="1068"/>
+<use href="#ola3" x="1404" y="1068"/>
+<use href="#ola3" x="1560" y="1068"/>
+<use href="#ola3" x="1716" y="1068"/>
+<use href="#ola3" x="1872" y="1068"/>
+<use href="#ola3" x="2028" y="1068"/>
+<use href="#ola3" x="2184" y="1068"/>
+<use href="#ola3" x="2340" y="1068"/>
+<use href="#ola3" x="2496" y="1068"/>
+<use href="#ola3" x="2652" y="1068"/>
+<use href="#ola3" x="2808" y="1068"/>
+<use href="#ola3" x="2964" y="1068"/>
+<use href="#ola3" x="3120" y="1068"/>
+<use href="#ola3" x="3276" y="1068"/>
+<use href="#ola3" x="3432" y="1068"/>
+<use href="#ola3" x="3588" y="1068"/>
+<use href="#ola3" x="78" y="1100"/>
+<use href="#ola3" x="234" y="1100"/>
+<use href="#ola3" x="390" y="1100"/>
+<use href="#ola3" x="546" y="1100"/>
+<use href="#ola3" x="702" y="1100"/>
+<use href="#ola3" x="858" y="1100"/>
+<use href="#ola3" x="1014" y="1100"/>
+<use href="#ola3" x="1170" y="1100"/>
+<use href="#ola3" x="1326" y="1100"/>
+<use href="#ola3" x="1482" y="1100"/>
+<use href="#ola3" x="1638" y="1100"/>
+<use href="#ola3" x="1794" y="1100"/>
+<use href="#ola3" x="1950" y="1100"/>
+<use href="#ola3" x="2106" y="1100"/>
+<use href="#ola3" x="2262" y="1100"/>
+<use href="#ola3" x="2418" y="1100"/>
+<use href="#ola3" x="2574" y="1100"/>
+<use href="#ola3" x="2730" y="1100"/>
+<use href="#ola3" x="2886" y="1100"/>
+<use href="#ola3" x="3042" y="1100"/>
+<use href="#ola3" x="3198" y="1100"/>
+<use href="#ola3" x="3354" y="1100"/>
+<use href="#ola3" x="3510" y="1100"/>
+<use href="#ola3" x="3666" y="1100"/>
+<use href="#ola4" x="0" y="1132"/>
+<use href="#ola4" x="156" y="1132"/>
+<use href="#ola4" x="312" y="1132"/>
+<use href="#ola4" x="468" y="1132"/>
+<use href="#ola4" x="624" y="1132"/>
+<use href="#ola4" x="780" y="1132"/>
+<use href="#ola4" x="936" y="1132"/>
+<use href="#ola4" x="1092" y="1132"/>
+<use href="#ola4" x="1248" y="1132"/>
+<use href="#ola4" x="1404" y="1132"/>
+<use href="#ola4" x="1560" y="1132"/>
+<use href="#ola4" x="1716" y="1132"/>
+<use href="#ola4" x="1872" y="1132"/>
+<use href="#ola4" x="2028" y="1132"/>
+<use href="#ola4" x="2184" y="1132"/>
+<use href="#ola4" x="2340" y="1132"/>
+<use href="#ola4" x="2496" y="1132"/>
+<use href="#ola4" x="2652" y="1132"/>
+<use href="#ola4" x="2808" y="1132"/>
+<use href="#ola4" x="2964" y="1132"/>
+<use href="#ola4" x="3120" y="1132"/>
+<use href="#ola4" x="3276" y="1132"/>
+<use href="#ola4" x="3432" y="1132"/>
+<use href="#ola4" x="3588" y="1132"/>
+<use href="#ola4" x="78" y="1164"/>
+<use href="#ola4" x="234" y="1164"/>
+<use href="#ola4" x="390" y="1164"/>
+<use href="#ola4" x="546" y="1164"/>
+<use href="#ola4" x="702" y="1164"/>
+<use href="#ola4" x="858" y="1164"/>
+<use href="#ola4" x="1014" y="1164"/>
+<use href="#ola4" x="1170" y="1164"/>
+<use href="#ola4" x="1326" y="1164"/>
+<use href="#ola4" x="1482" y="1164"/>
+<use href="#ola4" x="1638" y="1164"/>
+<use href="#ola4" x="1794" y="1164"/>
+<use href="#ola4" x="1950" y="1164"/>
+<use href="#ola4" x="2106" y="1164"/>
+<use href="#ola4" x="2262" y="1164"/>
+<use href="#ola4" x="2418" y="1164"/>
+<use href="#ola4" x="2574" y="1164"/>
+<use href="#ola4" x="2730" y="1164"/>
+<use href="#ola4" x="2886" y="1164"/>
+<use href="#ola4" x="3042" y="1164"/>
+<use href="#ola4" x="3198" y="1164"/>
+<use href="#ola4" x="3354" y="1164"/>
+<use href="#ola4" x="3510" y="1164"/>
+<use href="#ola4" x="3666" y="1164"/>
+<use href="#ola5" x="0" y="1196"/>
+<use href="#ola5" x="156" y="1196"/>
+<use href="#ola5" x="312" y="1196"/>
+<use href="#ola5" x="468" y="1196"/>
+<use href="#ola5" x="624" y="1196"/>
+<use href="#ola5" x="780" y="1196"/>
+<use href="#ola5" x="936" y="1196"/>
+<use href="#ola5" x="1092" y="1196"/>
+<use href="#ola5" x="1248" y="1196"/>
+<use href="#ola5" x="1404" y="1196"/>
+<use href="#ola5" x="1560" y="1196"/>
+<use href="#ola5" x="1716" y="1196"/>
+<use href="#ola5" x="1872" y="1196"/>
+<use href="#ola5" x="2028" y="1196"/>
+<use href="#ola5" x="2184" y="1196"/>
+<use href="#ola5" x="2340" y="1196"/>
+<use href="#ola5" x="2496" y="1196"/>
+<use href="#ola5" x="2652" y="1196"/>
+<use href="#ola5" x="2808" y="1196"/>
+<use href="#ola5" x="2964" y="1196"/>
+<use href="#ola5" x="3120" y="1196"/>
+<use href="#ola5" x="3276" y="1196"/>
+<use href="#ola5" x="3432" y="1196"/>
+<use href="#ola5" x="3588" y="1196"/>
+<use href="#ola5" x="78" y="1228"/>
+<use href="#ola5" x="234" y="1228"/>
+<use href="#ola5" x="390" y="1228"/>
+<use href="#ola5" x="546" y="1228"/>
+<use href="#ola5" x="702" y="1228"/>
+<use href="#ola5" x="858" y="1228"/>
+<use href="#ola5" x="1014" y="1228"/>
+<use href="#ola5" x="1170" y="1228"/>
+<use href="#ola5" x="1326" y="1228"/>
+<use href="#ola5" x="1482" y="1228"/>
+<use href="#ola5" x="1638" y="1228"/>
+<use href="#ola5" x="1794" y="1228"/>
+<use href="#ola5" x="1950" y="1228"/>
+<use href="#ola5" x="2106" y="1228"/>
+<use href="#ola5" x="2262" y="1228"/>
+<use href="#ola5" x="2418" y="1228"/>
+<use href="#ola5" x="2574" y="1228"/>
+<use href="#ola5" x="2730" y="1228"/>
+<use href="#ola5" x="2886" y="1228"/>
+<use href="#ola5" x="3042" y="1228"/>
+<use href="#ola5" x="3198" y="1228"/>
+<use href="#ola5" x="3354" y="1228"/>
+<use href="#ola5" x="3510" y="1228"/>
+<use href="#ola5" x="3666" y="1228"/>
+</g>
+</svg>

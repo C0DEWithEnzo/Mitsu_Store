@@ -25,7 +25,11 @@ const PRODUCTOS = [
       "Garantía de funcionamiento"
     ],
     modelo3d: "assets/modelos/airpods_pro.glb",
-    imagen: "assets/img/airpods_pro.webp" // Imagen sin fondo
+    imagen: "assets/img/airpods_pro.webp", // Imagen sin fondo
+    galeria: [
+      "assets/img/airpods_pro_caja.webp",
+      "assets/img/airpods_pro_contenido.webp"
+    ] // Fotos reales que se muestran en la ficha
   },
 
   // Plantillas para tus próximos productos: completá los datos y borrá "oculto".
@@ -40,7 +44,8 @@ const PRODUCTOS = [
     descripcion: "Descripción completa.",
     detalles: ["Característica 1", "Característica 2"],
     modelo3d: "",
-    imagen: ""
+    imagen: "",
+    galeria: []
   }
 ];
 
