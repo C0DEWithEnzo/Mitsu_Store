@@ -208,7 +208,7 @@ document.addEventListener("click", (e) => {
   if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
   e.preventDefault();
   cortina.classList.add("cerrando");
-  setTimeout(() => (location.href = link.href), 550);
+  setTimeout(() => (location.href = link.href), 380);
 });
 // Si volvés con la flecha "atrás" del navegador, la cortina no queda tapando
 addEventListener("pageshow", (e) => e.persisted && cortina.classList.remove("cerrando"));

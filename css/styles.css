@@ -43,7 +43,7 @@ h1, h2, .marca, .precio, .datos > strong, .dos h3 { font-family: var(--mincho); 
 /* ===== 3. Portada ===== */
 .bienvenida { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; text-align: center; padding: 2rem 1rem; background: url("../assets/img/portada.webp") center bottom / auto 100% repeat-x #eef3ec; }
 .titular { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
-.titular img { width: 90px; height: auto; }
+.titular img { width: clamp(112px, 12vw, 140px); height: auto; filter: drop-shadow(0 3px 10px rgb(255 255 255 / 0.7)); }
 .titular h1 { display: flex; flex-direction: column; }
 .titular .saludo { font: 800 1rem/1.5 var(--mincho); letter-spacing: 0.45em; padding-left: 0.45em; text-transform: uppercase; }
 .titular .nombre { font-size: clamp(3.6rem, 13vw, 8rem); line-height: 1.1; letter-spacing: 0.16em; padding-left: 0.16em; text-transform: uppercase; }
@@ -51,8 +51,8 @@ h1, h2, .marca, .precio, .datos > strong, .dos h3 { font-family: var(--mincho); 
 .titular .boton { margin-top: 0.6rem; border: 2px solid #fff; }
 
 /* ===== 4. Secciones ===== */
-.seccion { min-height: 85vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 2.75rem; }
-.seccion h2 { text-align: center; font-size: clamp(2.6rem, 7vw, 5rem); margin-bottom: 4rem; }
+.seccion { display: flex; flex-direction: column; justify-content: center; padding: 5.5rem 2.75rem; }
+.seccion h2 { text-align: center; font-size: clamp(2.6rem, 7vw, 5rem); margin-bottom: 2.75rem; }
 .seccion h2 span { display: block; font-size: 1.3rem; letter-spacing: 0.5em; padding-left: 0.5em; color: var(--rojo); }
 #catalogo { background: var(--papel); }
 #como-comprar { background: var(--blanco); }
@@ -111,9 +111,9 @@ dd { padding-bottom: 1.25rem; }
 /* ===== 7. Página del producto ===== */
 .fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .fondo video { width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0.25; }
-.quieta .fondo::before, .quieta .fondo::after { content: ""; position: absolute; width: min(48rem, 90vw); aspect-ratio: 900 / 640; background: url("../assets/img/sakura.webp") center / contain no-repeat; opacity: 0.8; }
-.quieta .fondo::before { top: 3rem; right: 0; }
-.quieta .fondo::after { bottom: 0; left: 0; transform: rotate(180deg); opacity: 0.45; }
+.quieta .fondo::before, .quieta .fondo::after { content: ""; position: absolute; width: min(38rem, 80vw); aspect-ratio: 900 / 640; background: url("../assets/img/sakura.webp") center / contain no-repeat; }
+.quieta .fondo::before { top: 0; right: -2.5rem; opacity: 0.28; }
+.quieta .fondo::after { bottom: 0; left: -2rem; transform: rotate(180deg); opacity: 0.2; }
 .ficha { max-width: 82rem; margin: 0 auto; padding: 4rem 2.75rem 6rem; }
 .volver { display: inline-block; margin-bottom: 2rem; font-weight: 700; }
 .columnas { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3.5rem; }
@@ -155,14 +155,14 @@ body:has(.bienvenida) footer { background: var(--salvia); border-top: 0; }
 .whatsapp-flotante svg { width: 2rem; height: 2rem; }
 
 /* ===== 9. Pantalla de carga ===== */
-.cortina { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; background: var(--olas) bottom / 80px 40px repeat-x, var(--papel); animation: abrir 0.55s 1s cubic-bezier(.75,0,.2,1) forwards; }
-.cortina-logo { width: min(15rem, 62vw); height: auto; animation: salto 0.55s cubic-bezier(.2,1.6,.4,1) both; }
+.cortina { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; background: var(--olas) bottom / 80px 40px repeat-x, var(--papel); animation: abrir 0.4s 0.25s cubic-bezier(.75,0,.2,1) forwards; }
+.cortina-logo { width: min(15rem, 62vw); height: auto; animation: salto 0.4s cubic-bezier(.2,1.6,.4,1) both; }
 .cortina-ondas { width: 15rem; height: 1.5rem; fill: none; stroke-width: 4; stroke-linecap: round; overflow: hidden; }
 .cortina-ondas .riel { stroke: var(--linea); }
 .cortina-ondas .avance { stroke: var(--rojo); }
 .cortina-ondas .riel, .cortina-ondas .avance { animation: ondular 0.6s linear infinite; }
-.cortina-ondas .relleno { animation: llenar 0.95s ease-in-out both; }
-.cortina.cerrando { animation: cerrar 0.5s cubic-bezier(.75,0,.2,1) both; }
+.cortina-ondas .relleno { animation: llenar 0.55s ease-in-out both; }
+.cortina.cerrando { animation: cerrar 0.35s cubic-bezier(.75,0,.2,1) both; }
 @keyframes salto { from { opacity: 0; transform: translateY(1.5rem) scale(0.5); } }
 @keyframes llenar { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px 0 -10px 0); } }
 @keyframes ondular { to { transform: translateX(48px); } }
@@ -194,8 +194,8 @@ body:has(.bienvenida) footer { background: var(--salvia); border-top: 0; }
   .menu-abierto .velo { opacity: 1; pointer-events: auto; }
   .menu-abierto { overflow: hidden; }
   .bienvenida { min-height: calc(100vh - 3.75rem); min-height: calc(100svh - 3.75rem); background-size: auto 80%; background-position: 54% bottom; }
-  .seccion { min-height: 0; padding: 4rem 1.1rem; }
-  .seccion h2 { font-size: clamp(2.2rem, 11vw, 3.5rem); margin-bottom: 2rem; }
+  .seccion { padding: 3.25rem 1.1rem; }
+  .seccion h2 { font-size: clamp(2.2rem, 11vw, 3.5rem); margin-bottom: 1.85rem; }
   .tarjetas { gap: 1.5rem; }
   .foto { height: 16rem; }
   .pasos { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 32rem; }
@@ -206,8 +206,8 @@ body:has(.bienvenida) footer { background: var(--salvia); border-top: 0; }
   .dos h3 { font-size: 1.7rem; margin-bottom: 0.75rem; }
   .pregunta button { padding: 1.1rem; font-size: 1rem; }
   .respuesta p { padding: 0 1.1rem 1.2rem; }
-  .quieta .fondo::before { top: 3.75rem; opacity: 0.55; }
-  .quieta .fondo::after { opacity: 0.3; }
+  .quieta .fondo::before { top: 3.75rem; right: -2rem; opacity: 0.22; }
+  .quieta .fondo::after { opacity: 0.16; }
   .ficha { padding: 1rem 1rem 3rem; max-width: 36rem; }
   .volver { margin-bottom: 0.9rem; }
   .columnas { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
