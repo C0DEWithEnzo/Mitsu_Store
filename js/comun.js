@@ -30,18 +30,38 @@ function etiquetaStock(p) {
 }
 
 // Acepta los estados ("ok", "mid", "low", "out") o una cantidad numérica del Sheet.
-function valorStockDe(p, mapaRemoto) {
-  if (!mapaRemoto || !Object.prototype.hasOwnProperty.call(mapaRemoto, p.id)) {
-    return valorStockLocal(p);
-  }
-  const remoto = mapaRemoto[p.id];
+function normalizarStockRemoto(remoto) {
   if (typeof remoto === "string") {
     const clave = remoto.trim().toLowerCase();
     if (Object.prototype.hasOwnProperty.call(ESTADOS_STOCK, clave)) return clave;
     if (clave !== "" && Number.isFinite(Number(clave))) return Number(clave);
   }
   if (typeof remoto === "number" && Number.isFinite(remoto)) return remoto;
-  return valorStockLocal(p);
+  return null;
+}
+
+// Si el stock local quedó en "loading" y la red falla, no dejamos "Consultando…" para siempre.
+function valorStockRespaldo(p) {
+  const local = valorStockLocal(p);
+  return local === "loading" ? "out" : local;
+}
+
+function valorStockDe(p, mapaRemoto) {
+  if (!mapaRemoto || !Object.prototype.hasOwnProperty.call(mapaRemoto, p.id)) {
+    return valorStockRespaldo(p);
+  }
+  const remoto = normalizarStockRemoto(mapaRemoto[p.id]);
+  return remoto === null ? valorStockRespaldo(p) : remoto;
+}
+
+// Solo aceptamos objetos planos con al menos un producto visible y un valor de stock reconocible.
+function esMapaStockValido(datos) {
+  if (!datos || typeof datos !== "object" || Array.isArray(datos)) return false;
+  const proto = Object.getPrototypeOf(datos);
+  if (proto !== Object.prototype && proto !== null) return false;
+  return VISIBLES.some(
+    (p) => Object.prototype.hasOwnProperty.call(datos, p.id) && normalizarStockRemoto(datos[p.id]) !== null
+  );
 }
 
 function aplicarStockEnPagina(mapaRemoto) {
@@ -84,7 +104,11 @@ const STOCK_CACHE_MS = 2 * 60 * 1000;
 function leerStockCache() {
   try {
     const guardado = JSON.parse(sessionStorage.getItem(STOCK_CACHE_KEY) || "null");
-    if (guardado && guardado.datos && Date.now() - guardado.ts < STOCK_CACHE_MS) {
+    if (
+      guardado &&
+      Date.now() - guardado.ts < STOCK_CACHE_MS &&
+      esMapaStockValido(guardado.datos)
+    ) {
       return guardado.datos;
     }
   } catch {}
@@ -121,11 +145,13 @@ if (STOCK_API_URL) {
         ? new Promise((res) => document.addEventListener("DOMContentLoaded", res, { once: true }))
         : Promise.resolve();
 
-    Promise.all([pedido, domListo]).then(([datos]) => {
-      const valido = datos && typeof datos === "object" ? datos : null;
-      if (valido) guardarStockCache(valido);
-      aplicarStockEnPagina(valido);
-    });
+    Promise.all([pedido, domListo])
+      .then(([datos]) => {
+        const valido = esMapaStockValido(datos) ? datos : null;
+        if (valido) guardarStockCache(valido);
+        aplicarStockEnPagina(valido);
+      })
+      .catch(() => aplicarStockEnPagina(null));
   }
 }
 

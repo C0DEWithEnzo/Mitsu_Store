@@ -17,11 +17,11 @@ main { flex: 1 0 auto; width: 100%; }
 a { color: inherit; text-underline-offset: 0.22em; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
 h1, h2, .marca, .precio, .datos > strong, .dos h3 { font-family: var(--mincho); font-weight: 800; line-height: 1.1; text-wrap: balance; }
-.boton { display: inline-block; background: var(--rojo); color: var(--blanco); font-weight: 800; text-decoration: none; padding: 1.05rem 2rem; border-radius: 4px; transition: background 0.2s, transform 0.2s; }
+.boton { display: inline-block; background: var(--rojo); color: var(--blanco); font-family: inherit; font-size: inherit; font-weight: 800; line-height: inherit; text-decoration: none; padding: 1.05rem 2rem; border-radius: 4px; transition: background 0.2s, transform 0.2s; }
 .boton:hover { background: var(--rojo-oscuro); transform: translateY(-2px); }
 .boton.claro { background: var(--tinta); }
 .boton.claro:hover { background: var(--rojo); }
-.boton.secundario { background: var(--blanco); color: var(--tinta); border: 2px solid var(--tinta); font-family: inherit; cursor: pointer; }
+.boton.secundario { background: var(--blanco); color: var(--tinta); border: 2px solid var(--tinta); font-family: inherit; padding: calc(1.05rem - 2px) 2rem; cursor: pointer; }
 .boton.secundario:hover { background: var(--tinta); color: var(--blanco); }
 
 /* ===== 2. Menú al costado ===== */
@@ -227,9 +227,9 @@ body:has(.bienvenida) footer { background: var(--salvia); border-top: 0; }
   .quieta .fondo::before { top: 3.75rem; right: -2rem; opacity: 0.22; }
   .quieta .fondo::after { opacity: 0.16; }
   .ficha { padding: 1rem 1rem 3rem; max-width: 36rem; }
-  .volver { margin-bottom: 0.9rem; }
+  .volver { margin: -0.55rem 0 0.35rem; padding: 0.55rem 0; }
   .columnas { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .escenario { min-height: 0; height: 60svh; }
+  .escenario { min-height: 0; height: clamp(19rem, 60svh, 34rem); }
   .info { gap: 1rem; }
   .info h1 { font-size: clamp(2.4rem, 11vw, 3.5rem); }
 }
