@@ -1,3 +1,9 @@
+[[redirects]]
+  from = "/producto.html"
+  to = "/producto"
+  status = 301
+  force = true
+
 [[headers]]
   for = "*.glb"
   [headers.values]
