@@ -94,9 +94,14 @@ h1, h2, .marca, .precio, .datos > strong, .dos h3 { font-family: var(--mincho); 
 .paso p { color: var(--gris); font-size: 1rem; }
 
 /* ===== 6. Envíos, pagos y preguntas ===== */
-.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; width: 100%; max-width: 62rem; margin: 0 auto; }
-.dos h3 { font-size: 2.2rem; color: #fff; margin-bottom: 1.25rem; }
+.dos { display: flex; flex-direction: column; gap: 1.5rem; width: 100%; max-width: 62rem; margin: 0 auto; }
+.dos h3 { font-size: 2.2rem; color: #fff; margin-bottom: 1.25rem; text-align: center; }
 #envios h2 span { color: #fff; }
+.opciones { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 2rem; }
+.opcion { flex: 0 1 calc((100% - 4rem) / 3); min-width: 0; }
+.opcion dt { display: flex; align-items: center; gap: 0.5rem; }
+.opcion-icono { flex: 0 0 auto; width: 1.35rem; height: 1.35rem; }
+.opcion-icono svg { display: block; width: 100%; height: 100%; }
 dt { font-weight: 800; border-top: 1px solid rgb(255 255 255 / 0.35); padding-top: 1.25rem; }
 dd { padding-bottom: 1.25rem; }
 .pregunta { width: 100%; max-width: 52rem; margin: 0 auto 1rem; background: var(--blanco); border: 2px solid var(--linea); border-radius: 6px; transition: border-color 0.3s; }
@@ -219,9 +224,11 @@ body:has(.bienvenida) footer { background: var(--salvia); border-top: 0; }
   .pasos { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 32rem; }
   .paso { padding: 1.75rem 1.25rem; }
   .whatsapp-flotante { right: 0.9rem; bottom: 72px; width: 3.3rem; height: 3.3rem; }
-  .dos { grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 32rem; }
+  .dos { gap: 1rem; max-width: 32rem; }
   .dos > div { border: 1px solid #3f3b37; border-radius: 18px; padding: 1.25rem 1.25rem 0.25rem; }
   .dos h3 { font-size: 1.7rem; margin-bottom: 0.75rem; }
+  .opciones { column-gap: 0; }
+  .opcion { flex-basis: 100%; }
   .pregunta button { padding: 1.1rem; font-size: 1rem; }
   .respuesta p { padding: 0 1.1rem 1.2rem; }
   .quieta .fondo::before { top: 3.75rem; right: -2rem; opacity: 0.22; }
