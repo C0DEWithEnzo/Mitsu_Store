@@ -11,8 +11,8 @@ function valorStockLocal(p) {
 
 function datosConsulta(p, disponible) {
   const mensaje = disponible
-    ? `Hola! Vengo desde la web. Me interesa "${p.nombre}" (${formatearPrecio(p.precio)}). ¿Tenés stock?`
-    : `Hola! Vengo desde la web. ¿Me avisás cuando vuelva a entrar "${p.nombre}"?`;
+    ? `¡Hola! Vengo desde la web. Me interesa "${p.nombre}" (${formatearPrecio(p.precio)}). ¿Tenés stock?`
+    : `¡Hola! Vengo desde la web. ¿Me avisás cuando "${p.nombre}" vuelva a estar disponible?`;
   return {
     href: linkWhatsApp(mensaje),
     texto: disponible ? "Consultar por WhatsApp" : "Avisame cuando vuelva"
@@ -167,11 +167,11 @@ document.addEventListener("click", async (e) => {
       return;
     }
     await navigator.clipboard.writeText(location.href);
-    boton.textContent = "Link copiado";
+    boton.textContent = "Enlace copiado";
     setTimeout(() => (boton.textContent = textoOriginal), 1800);
   } catch (error) {
     if (error && error.name === "AbortError") return;
-    boton.textContent = "Copiá el link de la barra";
+    boton.textContent = "Copiá el enlace de la barra";
     setTimeout(() => (boton.textContent = textoOriginal), 2200);
   }
 });
