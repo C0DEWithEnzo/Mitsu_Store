@@ -3,7 +3,7 @@ const WHATSAPP_NUMERO = "5493425910333"; // Tu número con código de país, sin
 const NOMBRE_TIENDA = "MITSU";
 const REFRAN = "Mejora continua en cada detalle."; // La frase debajo del saludo
 const VIDEO_FONDO = ""; // Opcional: "fondo.mp4" para usar un video en vez de las ondas
-const INSTAGRAM_URL = "https://instagram.com/mitsu.store"; // Ej.: https://instagram.com/tu_usuario
+const INSTAGRAM_URL = "https://instagram.com/mitsu.ar"; // Ej.: https://instagram.com/tu_usuario
 const STOCK_API_URL = "https://script.google.com/macros/s/AKfycbyD_042JBCO6pKK34Sn8l6MF544YQAj1AJftyYdsIaSeqN7GuRGhqFh0ecf5LlVe0Yjcg/exec"; // Opcional: pegá acá la URL /exec de tu Web App de Google Apps Script
 
 // Con "oculto: true" un producto queda guardado pero no se muestra.
