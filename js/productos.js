@@ -15,14 +15,14 @@ const PRODUCTOS = [
     precio: 30000,
     categoria: "Audio",
     estadoStock: "ok",
-    resumen: "Cancelación de ruido, modo ambiente y estuche de carga.",
+    resumen: "Comodidad para escuchar lo que te gusta.",
     descripcion:
-      "Auriculares inalámbricos con cancelación activa de ruido y modo ambiente, en un estuche compacto. Para el colectivo, para estudiar o para entrenar.",
+      "Hay canciones que se disfrutan distinto cuando suenan como a vos te gusta: los AirPods Pro Gen 2 se conectan automáticamente por Bluetooth, se guardan en un estuche con carga inalámbrica y también por cable, y traen almohadillas intercambiables para un calce cómodo. Su formato compacto los vuelve fáciles de llevar a todos lados.",
     detalles: [
-      "Estuche de carga inalámbrica",
-      "Almohadillas intercambiables",
-      "Conexión automática por Bluetooth",
-      "Garantía de funcionamiento"
+      "Control táctil, simple y directo",
+      "Revisado antes de la entrega",
+      "Garantía de funcionamiento",
+      "Batería pensada para el uso diario"
     ],
     modelo3d: "assets/modelos/airpods_pro.glb",
     imagen: "assets/img/airpods_pro.webp", // Imagen sin fondo
