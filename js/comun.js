@@ -216,6 +216,39 @@ document.querySelectorAll("a.marca").forEach((a) =>
   })
 );
 
+// Links internos con ancla: scroll suave sin mostrar el hash en la URL
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  const href = link.getAttribute("href");
+  if (!href || href === "#") return;
+  let id = href.slice(1);
+  try { id = decodeURIComponent(id); } catch {}
+  const seccion = id && document.getElementById(id);
+  if (!seccion) return;
+  e.preventDefault();
+  abrirMenu(false);
+  seccion.scrollIntoView({ behavior: "smooth" });
+});
+
+// Si llegamos a la página con un hash, scrolleamos y limpiamos la URL
+if (location.hash) {
+  let id = location.hash.slice(1);
+  try { id = decodeURIComponent(id); } catch {}
+  const seccion = id && document.getElementById(id);
+  if (seccion) {
+    const irAlHash = () => {
+      seccion.scrollIntoView({ behavior: "smooth" });
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch {}
+    };
+    // Esperamos a que termine de cargar la página para que las fuentes e imágenes no corran la sección.
+    if (document.readyState === "complete") irAlHash();
+    else addEventListener("load", irAlHash, { once: true });
+  }
+}
+
 // Preguntas que se despliegan con animación
 document.querySelectorAll(".pregunta button").forEach((boton) =>
   boton.addEventListener("click", () => {
