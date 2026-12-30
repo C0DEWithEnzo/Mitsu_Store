@@ -73,7 +73,7 @@
     <button type="button" class="cerrar-foto" aria-label="Cerrar foto">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
     </button>
-    <img src="" alt="">
+    <img src="" alt="" decoding="async">
   </dialog>
 
   <footer>
@@ -156,7 +156,7 @@
             <p class="galeria-titulo">Fotos reales</p>
             <div class="galeria">
               ${galeria.map((src, i) => `<button type="button" class="foto-real" data-foto="${src}" aria-label="Ampliar foto real ${i + 1}">
-                <img src="${src}" alt="${p.nombre}, foto real ${i + 1}" width="960" height="1200" loading="lazy" decoding="async">
+                <img src="${src}" alt="${p.nombre}, foto real ${i + 1}" width="960" height="1200" decoding="async" fetchpriority="low">
               </button>`).join("")}
             </div>
           </div>` : ""}
@@ -202,5 +202,6 @@
       }
     }
   </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b9942950162d45728b141133622c1791"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
