@@ -177,7 +177,7 @@
   <script>
     document.getElementById("refran").textContent = REFRAN;
     document.getElementById("tarjetas").innerHTML = VISIBLES.map((p) => `
-      <a class="tarjeta" href="./producto.html?id=${encodeURIComponent(p.id)}">
+      <a class="tarjeta" href="/producto?id=${encodeURIComponent(p.id)}">
         <span class="foto">
           <span class="kana" lang="ja" aria-hidden="true">ミツ</span>
           ${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}">` : "Foto próximamente"}
